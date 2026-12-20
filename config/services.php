@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    
+    'openlibrary' => [
+    'url' => env('OPENLIBRARY_URL', 'https://openlibrary.org'),
+    'contact' => env('OPENLIBRARY_CONTACT'),
+    ],
 
 ];
