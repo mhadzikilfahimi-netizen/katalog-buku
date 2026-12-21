@@ -7,12 +7,13 @@ use Illuminate\Support\Facades\Http;
 
 class OpenLibraryClient
 {
-    public function search(string $q, int $limit = 50): array
+    public function search(string $q, int $limit = 20): array
     {
         $response = Http::baseUrl(config('services.openlibrary.url'))
             ->withUserAgent('BooksSync/1.0 ('.config('services.openlibrary.contact').')')
             ->acceptJson()
-            ->timeout(10)
+            ->connectTimeout(10)
+            ->timeout(30)
             // backoff eksponensial: tunggu 1s, 2s, 4s
             ->retry(
                 [1000, 2000, 4000],
